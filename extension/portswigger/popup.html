@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SrijanSaathi Lab Reporter</title>
+    <style>
+      :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+      body { width: 340px; margin: 0; padding: 16px; background: #101b19; color: #eef6f1; }
+      h1 { margin: 0 0 6px; font-size: 17px; }
+      p { color: #a3b8ad; font-size: 12px; line-height: 1.5; }
+      label { display: block; margin-top: 12px; color: #a3b8ad; font-size: 12px; }
+      input { box-sizing: border-box; width: 100%; margin-top: 5px; padding: 9px; border: 1px solid #34463f; border-radius: 7px; background: #142520; color: #fff; }
+      button { min-height: 36px; border: 0; border-radius: 7px; padding: 0 12px; background: #52d69a; color: #101b19; font-weight: 650; cursor: pointer; }
+      button:disabled { cursor: not-allowed; opacity: .55; }
+      button.secondary { border: 1px solid #34463f; background: transparent; color: #d7e4dd; }
+      .row { display: flex; gap: 8px; margin-top: 12px; }
+      .row button { flex: 1; }
+      .candidate { margin-top: 14px; padding: 11px; border: 1px solid #34463f; border-radius: 8px; background: #142520; }
+      .candidate[hidden] { display: none; }
+      .candidate-title { color: #e8f4ec; }
+      .candidate a { display: inline-block; margin-top: 7px; color: #52d69a; font-size: 11px; overflow-wrap: anywhere; }
+      .notice { margin-top: 12px; }
+      .notice[hidden] { display: none; }
+      .warning { color: #e5c27c; }
+      .error { color: #f0aaaa; }
+      .success { color: #8de8b9; }
+      .privacy { margin-top: 14px; border-top: 1px solid #34463f; padding-top: 10px; }
+    </style>
+  </head>
+  <body>
+    <h1>PortSwigger Lab Reporter</h1>
+    <p>Save your app URL and short-lived session token. The token is stored locally in this extension.</p>
+
+    <label for="appUrl">SrijanSaathi app URL</label>
+    <input id="appUrl" type="url" placeholder="https://your-site.example">
+    <label for="token">Clerk session token</label>
+    <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="Paste the token copied from Platform Accounts">
+    <div class="row">
+      <button id="saveSettings" type="button">Save settings</button>
+      <button id="clearToken" class="secondary" type="button">Clear token</button>
+    </div>
+
+    <section id="candidate" class="candidate" hidden>
+      <label for="labName">Detected lab title (edit if needed)</label>
+      <input id="labName" type="text" maxlength="200">
+      <a id="pageUrl" target="_blank" rel="noreferrer"></a>
+      <button id="submitClaim" type="button" style="width: 100%; margin-top: 12px;">Capture screenshot and submit</button>
+      <button id="clearClaim" class="secondary" type="button" style="width: 100%; margin-top: 7px;">Clear detected lab</button>
+    </section>
+
+    <p id="notice" class="notice" role="status" hidden></p>
+    <p class="privacy warning">
+      Submissions include a screenshot and the page URL and go to your app for administrator review. The extension cannot independently verify a completion or award points.
+    </p>
+    <script src="popup.js"></script>
+  </body>
+</html>

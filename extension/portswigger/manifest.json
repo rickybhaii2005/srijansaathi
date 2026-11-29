@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "SrijanSaathi PortSwigger Lab Reporter",
+  "version": "1.0.0",
+  "description": "Submit PortSwigger lab completion evidence for SrijanSaathi review.",
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": [
+    "https://portswigger.net/*",
+    "https://*.web-security-academy.net/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "SrijanSaathi PortSwigger Reporter",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://portswigger.net/web-security/all-labs*",
+        "https://*.web-security-academy.net/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
